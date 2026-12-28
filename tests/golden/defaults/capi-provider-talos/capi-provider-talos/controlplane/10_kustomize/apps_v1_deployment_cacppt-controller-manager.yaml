@@ -24,12 +24,13 @@ spec:
         - --enable-leader-election
         - --diagnostics-address=:8443
         - --insecure-diagnostics=false
+        - --feature-gates=MachineTaintPropagation=false
         command:
         - /manager
         env:
         - name: GRPC_ENFORCE_ALPN_ENABLED
           value: "false"
-        image: ghcr.io/siderolabs/cluster-api-control-plane-talos-controller:v0.5.13
+        image: ghcr.io/siderolabs/cluster-api-control-plane-talos-controller:v0.6.0
         imagePullPolicy: Always
         livenessProbe:
           httpGet:
