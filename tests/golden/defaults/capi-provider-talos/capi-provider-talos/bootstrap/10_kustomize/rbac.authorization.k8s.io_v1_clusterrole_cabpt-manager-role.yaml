@@ -33,6 +33,12 @@ rules:
 - apiGroups:
   - bootstrap.cluster.x-k8s.io
   resources:
+  - talosconfigs/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - bootstrap.cluster.x-k8s.io
+  resources:
   - talosconfigs/status
   verbs:
   - get
@@ -43,6 +49,8 @@ rules:
   resources:
   - clusters
   - clusters/status
+  - machinepools
+  - machinepools/status
   - machines
   - machines/status
   verbs:
@@ -50,11 +58,8 @@ rules:
   - list
   - watch
 - apiGroups:
-  - exp.cluster.x-k8s.io
+  - cluster.x-k8s.io
   resources:
-  - machinepools
-  - machinepools/status
+  - clusters/finalizers
   verbs:
-  - get
-  - list
-  - watch
+  - update
